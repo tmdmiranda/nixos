@@ -4,6 +4,7 @@ local binds = {}
 binds.terminal = "kitty"
 binds.mod = "SUPER"
 binds.menu = "wofi --show drun"
+binds.explorer = "thunar"
 
 binds.setup = function(hl)
 
@@ -17,6 +18,7 @@ binds.setup = function(hl)
   hl.bind(binds.mod .. " + R", hl.dsp.exec_cmd(binds.menu))
   hl.bind(binds.mod .. " + P", hl.dsp.window.pseudo())
   hl.bind(binds.mod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+  hl.bind(binds.mod .. " + E", hl.dsp.exec_cmd(binds.explorer))
 
   -- Move focus with binds.mod + arrow keys
   hl.bind(binds.mod .. " + left",  hl.dsp.focus({ direction = "left" }))

@@ -6,7 +6,7 @@ since=0
 if ! pgrep -u "$UID" -x steam >/dev/null; then
     since=$(date +%s)
 fi
-nvidia-offload steam -silent &
+uwsm app -- nvidia-offload steam -silent &
 
 for ((i=0; i<30; i++)); do
     if pgrep -u "$UID" -x steam >/dev/null &&
@@ -19,5 +19,5 @@ for ((i=0; i<30; i++)); do
 done
 
 export WALLPIPER_CAPTURE_RENDER_NODE=226:128
-export WALLPIPER_PROTON_BIN="$HOME/.local/share/Steam/compatibilitytools.d/GE-Proton11-6-x86_64/proton"
+export WALLPIPER_PROTON_BIN="$HOME/.local/share/Steam/steamapps/common/Proton 11.0/proton"
 exec wallpiperd

@@ -23,4 +23,14 @@
     recursive = true;
     force = true;
   };
+
+  systemd.user.services.wallpiper = {
+    Unit = {
+      Description = "Wallpiper";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service.ExecStart = "${pkgs.bash}/bin/bash ${./config/scripts/wallpiper.sh}";
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
 }

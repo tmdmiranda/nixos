@@ -14,6 +14,7 @@
     fzf
     cloc
     nmap
+    wstunnel
 
     cava
     pipes

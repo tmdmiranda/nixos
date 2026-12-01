@@ -44,6 +44,24 @@
         ] ++extraModules;
       };
     in {
+      templates.c = {
+        path = ./templates/c;
+        description = "C17 with GCC and clangd";
+        welcomeText = "Run direnv allow, or nix develop, then launch your editor from that shell. The shell generates .clangd.";
+      };
+
+      templates.cpp = {
+        path = ./templates/cpp;
+        description = "C++17 with GCC and clangd";
+        welcomeText = "Run direnv allow, or nix develop, then launch your editor from that shell. The shell generates .clangd.";
+      };
+
+      templates.cuda = {
+        path = ./templates/cuda;
+        description = "CUDA 12.8 with nvcc and clangd for the RTX 4050";
+        welcomeText = "Run direnv allow, or nix develop, then launch your editor from that shell. The shell generates .clangd.";
+      };
+
       templates.zig = {
         path = ./templates/zig;
         description = "Zig project shell (zig + zls, matched versions)";

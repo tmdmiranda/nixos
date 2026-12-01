@@ -21,6 +21,7 @@ class StartupTest(unittest.TestCase):
                 os.utime(log, (1, 1))
                 for name, body in {
                     "pgrep": 'test -f "$HOME/running"',
+                    "uwsm": '[[ "$1" == app && "$2" == -- ]] || exit 1\nshift 2\nexec "$@"',
                     "nvidia-offload": 'exec "$@"',
                     "steam": 'printf "%s\\n" "$@" > "$HOME/args"\ntouch "$HOME/running"',
                     "sleep": 'n=$(cat "$HOME/waits" 2>/dev/null || echo 0)\n'
@@ -46,7 +47,7 @@ class StartupTest(unittest.TestCase):
                 self.assertEqual(int((root / "waits").read_text()), 3 if ready and not disconnected else 30)
                 self.assertEqual((root / "launched").read_text().splitlines(), [
                     "226:128",
-                    str(root / ".local/share/Steam/compatibilitytools.d/GE-Proton11-6-x86_64/proton"),
+                    str(root / ".local/share/Steam/steamapps/common/Proton 11.0/proton"),
                 ])
 
 

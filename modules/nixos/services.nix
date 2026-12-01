@@ -2,6 +2,7 @@
 {
   services.pulseaudio.enable = false;
   services.blueman.enable = true;
+  services.tailscale.enable = true;
   services.openssh = {
     enable = true;
     settings = {

@@ -1,5 +1,14 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, modulesPath, ... }:
 {
+  # shortcut: nixpkgs #593243, remove once the channel includes #594659.
+  disabledModules = [ "virtualisation/virtualbox-host.nix" ];
+  imports = [
+    (builtins.toFile "virtualbox-host.nix" (builtins.replaceStrings
+      [ "inherit virtualbox;" ]
+      [ "virtualboxHardened = virtualbox;" ]
+      (builtins.readFile "${modulesPath}/virtualisation/virtualbox-host.nix")))
+  ];
+
   programs.ssh.startAgent = true;
 
   programs.hyprland.enable = true;
@@ -30,7 +39,6 @@
 
   virtualisation.docker = {
     enable = true;
-    enableNvidia = true;
     daemon.settings.features.buildkit = true;
     package = pkgs.docker.override {
       buildxSupport = true;
@@ -41,6 +49,7 @@
     vim
     git
     xhost
+    wireguard-tools
   ];
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

@@ -18,7 +18,7 @@
     binutils
     ltrace
     patchelf
-    inputs.radare2.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (pkgs.extend inputs.radare2.overlays.default).radare2
     inputs.pwndbg.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

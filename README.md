@@ -22,8 +22,10 @@ my dotfiles for my laptop setup (probably gonna expand to desktop soon), got som
 | --- | --- |
 | ![my desktop](./screenshots/2026-10-13-132407_hyprshot.png) | ![my desktop 2](./screenshots/2026-10-13-132543_hyprshot.png) |
 ### wallpaper engine running with wallpiper
----
-![wallpiper](./screenshots/wpe.png)
+
+| Example 1 | Example 2 |
+| --- | --- |
+  | ![wallpiper](./screenshots/wpe.png) |  ![wallpiper2](./screenshots/wpe2.png) |
 
 ### my hyprlock :3
 ---
@@ -59,7 +61,6 @@ modules/
   system/ nixos/   # audio, bash, fonts, boot, nvidia, etc
 templates/zig/     # zig + zls shell just cuz
 ```
-
 ## credits
 
 wouldn't even be using nix in the first place without [lipeeeee](https://github.com/lipeeeee/nixos) i yoinked his shit and frankensteined it for my acer.

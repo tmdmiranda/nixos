@@ -19,6 +19,7 @@ in
     (M "terminals/tmux/tmux.nix")
 
     (M "editors/neovim.nix")
+    (M "editors/vscode.nix")
 
     (M "cli/default.nix")
 

@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchFromGitHub, pkg-config, makeWrapper, dbus, wayland, wayland-scanner, wayland-protocols, libglvnd, libgbm, libx11, libxrandr, vulkan-headers, vulkan-loader, python3, fontconfig, steam-run }:
+{ lib, stdenv, fetchFromGitHub, pkg-config, makeWrapper, dbus, wayland, wayland-scanner, wayland-protocols, libglvnd, libgbm, libx11, libxrandr, vulkan-headers, vulkan-loader, python3, fontconfig, steam }:
 stdenv.mkDerivation {
   pname = "wallpiper";
   version = "unstable-2026-11-21";
@@ -16,9 +16,10 @@ stdenv.mkDerivation {
     mkdir -p $out/lib/wallpiper $out/bin
     cp build/release/{wallpiperd,wallpiperctl,wallpiper-portal-hyprland,*.so,dwmapi.dll} $out/lib/wallpiper/
     for bin in wallpiperd wallpiperctl; do
-      makeWrapper ${(steam-run.override { privateTmp = false; })}/bin/steam-run $out/bin/$bin \
+      makeWrapper ${(steam.override { privateTmp = false; extraLibraries = p: [ p.libvdpau p.bzip2.out ]; }).run}/bin/steam-run $out/bin/$bin \
         --add-flags $out/lib/wallpiper/$bin \
         --prefix PATH : ${lib.makeBinPath [ python3 fontconfig ]} \
+        --prefix LD_LIBRARY_PATH : /lib \
         --set-default WALLPIPER_PORTAL hyprland
     done
     runHook postInstall
